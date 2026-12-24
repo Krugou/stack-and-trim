@@ -21,5 +21,6 @@ https://krugou.github.io/stack-and-trim/
 - `src/render.ts`: isometric projection, camera and drawing.
 - `src/color.ts`: OKLab palette that shifts with height.
 - `src/audio.ts`: Web Audio synth.
+- `src/i18n.ts`: English and Finnish text. Add every user-facing string in both languages.
 - `src/main.ts`: input, HUD and the frame loop.
 - `tests/`: run with Node's built-in test runner (Node 24 or later).

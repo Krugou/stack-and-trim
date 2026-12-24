@@ -1,6 +1,7 @@
 import './style.css';
 import { Synth } from './audio.ts';
 import { Game } from './game.ts';
+import { messages, pickLanguage, type Messages } from './i18n.ts';
 import { Renderer } from './render.ts';
 import { load, save } from './storage.ts';
 
@@ -14,19 +15,41 @@ const lineEl = byId('line');
 const hintEl = byId('hint');
 const liveEl = byId('live');
 const muteEl = byId<HTMLButtonElement>('mute');
+const languageEl = byId<HTMLButtonElement>('language');
 
 let best = Math.max(0, Number.parseInt(load('best') ?? '0', 10) || 0);
 let muted = load('muted') === '1';
 let endedAt = 0;
+let language = pickLanguage(load('language'), navigator.languages);
+/** Kept as a function of the messages so a language switch can re-render it. */
+let line: (m: Messages) => string = (m) => (best > 0 ? m.best(best) : '');
 
 const game = new Game();
 const renderer = new Renderer(canvas);
 const synth = new Synth(muted);
 
-function showHud(line: string): void {
+function showHud(nextLine = line): void {
+  line = nextLine;
+  const m = messages[language];
   document.body.dataset.phase = game.phase;
   scoreEl.textContent = String(game.score);
-  lineEl.textContent = line;
+  lineEl.textContent = line(m);
+  // Left as is during play, while the hint fades out.
+  if (game.phase !== 'playing') hintEl.textContent = game.phase === 'over' ? m.restart : m.start;
+}
+
+function applyLanguage(): void {
+  const m = messages[language];
+  document.documentElement.lang = language;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);
+  canvas.setAttribute('aria-label', m.stage);
+  muteEl.setAttribute('aria-label', m.mute);
+  // The switch names the other language, in that language.
+  const other = language === 'fi' ? 'en' : 'fi';
+  languageEl.textContent = other.toUpperCase();
+  languageEl.lang = other;
+  languageEl.setAttribute('aria-label', other === 'fi' ? 'FI, vaihda suomeksi' : 'EN, switch to English');
+  showHud();
 }
 
 function finish(): void {
@@ -36,10 +59,9 @@ function finish(): void {
     best = game.score;
     save('best', String(best));
   }
-  const line = isRecord ? 'New personal best' : `Personal best ${best}`;
-  showHud(line);
-  hintEl.textContent = 'Tap to stack again';
-  liveEl.textContent = `Game over. Height ${game.score}. ${line}.`;
+  showHud((m) => (isRecord ? m.newBest : m.best(best)));
+  const m = messages[language];
+  liveEl.textContent = `${m.gameOver(game.score)} ${line(m)}.`;
 }
 
 function act(): void {
@@ -49,7 +71,7 @@ function act(): void {
     if (game.phase === 'over' && performance.now() - endedAt < RESTART_GUARD_MS) return;
     game.start();
     liveEl.textContent = '';
-    showHud('');
+    showHud(() => '');
     return;
   }
 
@@ -61,10 +83,11 @@ function act(): void {
   } else if (result.kind === 'perfect') {
     synth.perfect(result.streak);
     renderer.perfect();
-    showHud(result.streak > 1 ? `Perfect × ${result.streak}` : 'Perfect');
+    const { streak } = result;
+    showHud((m) => (streak > 1 ? `${m.perfect} × ${streak}` : m.perfect));
   } else {
     synth.trim();
-    showHud('');
+    showHud(() => '');
   }
 }
 
@@ -87,7 +110,7 @@ window.addEventListener('keydown', (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyM') {
     toggleMute();
-  } else if (e.code === 'Space' && e.target !== muteEl) {
+  } else if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) {
     e.preventDefault();
     act();
   }
@@ -99,13 +122,20 @@ muteEl.addEventListener('click', (e) => {
   if (e.detail > 0) muteEl.blur();
 });
 
+languageEl.addEventListener('click', (e) => {
+  language = language === 'fi' ? 'en' : 'fi';
+  save('language', language);
+  applyLanguage();
+  if (e.detail > 0) languageEl.blur();
+});
+
 window.addEventListener('resize', () => {
   renderer.resize();
   renderer.draw(game, 0);
 });
 
 muteEl.setAttribute('aria-pressed', String(muted));
-showHud(best > 0 ? `Personal best ${best}` : '');
+applyLanguage();
 
 let last = performance.now();
 function frame(now: number): void {

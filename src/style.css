@@ -79,10 +79,9 @@ body {
   opacity: 0;
 }
 
-.mute {
+.control {
   position: fixed;
   top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
   width: 44px;
   height: 44px;
   padding: 10px;
@@ -94,12 +93,23 @@ body {
   touch-action: manipulation;
 }
 
-.mute:hover {
+.control:hover {
   color: #fff;
 }
 
-.mute:focus-visible {
+.control:focus-visible {
   outline: 2px solid #f1ece4;
+}
+
+.language {
+  left: max(16px, env(safe-area-inset-left));
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.mute {
+  right: max(16px, env(safe-area-inset-right));
 }
 
 .mute svg {
