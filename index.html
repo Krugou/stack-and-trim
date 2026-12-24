@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A hypnotic, minimalist isometric timing game. Drop the block, trim the edge, climb." />
+    <meta name="theme-color" content="#17161a" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Stack &amp; Trim</title>
+  </head>
+  <body data-phase="ready">
+    <canvas id="stage" aria-label="Isometric tower of blocks"></canvas>
+    <main class="hud">
+      <h1 class="title">Stack &amp; Trim</h1>
+      <p class="score" id="score" aria-hidden="true">0</p>
+      <p class="line" id="line"></p>
+      <p class="hint" id="hint">Tap, click or press Space</p>
+      <p class="sr-only" id="live" role="status"></p>
+    </main>
+    <button class="mute" id="mute" type="button" aria-label="Mute sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+        <path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+        <path class="cross" d="m16 9.5 5 5m0-5-5 5" />
+      </svg>
+    </button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

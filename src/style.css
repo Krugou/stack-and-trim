@@ -1,0 +1,131 @@
+@import '@fontsource-variable/jost';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #17161a;
+  color: #f1ece4;
+  font-family: 'Jost Variable', 'Century Gothic', sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  text-align: center;
+  padding: max(5vh, calc(env(safe-area-inset-top) + 12px)) 24px 0;
+}
+
+.title,
+.score {
+  font-weight: 300;
+  line-height: 1;
+}
+
+.title {
+  font-size: clamp(2.25rem, min(11vw, 12vh), 5rem);
+  letter-spacing: -0.02em;
+}
+
+.score {
+  font-size: clamp(3rem, 14vh, 7rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  min-height: 1.5em;
+  margin-top: 0.25rem;
+  font-size: clamp(1rem, 2.6vh, 1.3rem);
+  color: #c9c2b8;
+}
+
+.hint {
+  position: absolute;
+  inset: auto 0 max(6vh, calc(env(safe-area-inset-bottom) + 16px));
+  font-size: 1.1rem;
+  color: #d8d1c6;
+  transition: opacity 0.4s;
+}
+
+[data-phase='ready'] .score,
+[data-phase='playing'] .title,
+[data-phase='over'] .title {
+  display: none;
+}
+
+[data-phase='playing'] .hint {
+  opacity: 0;
+}
+
+.mute {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #c9c2b8;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mute:hover {
+  color: #fff;
+}
+
+.mute:focus-visible {
+  outline: 2px solid #f1ece4;
+}
+
+.mute svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mute[aria-pressed='false'] .cross,
+.mute[aria-pressed='true'] .waves {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    transition: none;
+  }
+}
