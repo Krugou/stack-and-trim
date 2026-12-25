@@ -139,3 +139,37 @@ body {
     transition: none;
   }
 }
+
+.reset-scores {
+  display: block;
+  width: max-content;
+  min-height: 36px;
+  margin: 12px auto 0;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.reset-scores:hover,
+.reset-scores:focus-visible {
+  opacity: 1;
+}
+
+/* Out of the way in the bottom corner, and gone while a tower is being built. */
+#reset-scores {
+  position: fixed;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  margin: 0;
+  color: #c9c2b8;
+}
+
+[data-phase='playing'] #reset-scores {
+  display: none;
+}

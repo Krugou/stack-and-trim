@@ -8,6 +8,8 @@ const en = {
   mute: 'Mute sound',
   perfect: 'Perfect',
   newBest: 'New personal best',
+  resetScores: 'Reset scores',
+  resetConfirm: 'Reset your personal best?',
   best: (height: number) => `Personal best ${height}`,
   gameOver: (height: number) => `Game over. Height ${height}.`,
 };
@@ -22,6 +24,8 @@ const fi: Messages = {
   mute: 'Mykistä äänet',
   perfect: 'Täydellinen',
   newBest: 'Uusi oma ennätys',
+  resetScores: 'Nollaa tulokset',
+  resetConfirm: 'Nollataanko oma ennätyksesi?',
   best: (height) => `Oma ennätys ${height}`,
   gameOver: (height) => `Peli päättyi. Korkeus ${height}.`,
 };

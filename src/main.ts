@@ -43,6 +43,7 @@ function applyLanguage(): void {
   document.documentElement.lang = language;
   document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);
   canvas.setAttribute('aria-label', m.stage);
+  byId('reset-scores').textContent = m.resetScores;
   muteEl.setAttribute('aria-label', m.mute);
   // The switch names the other language, in that language.
   const other = language === 'fi' ? 'en' : 'fi';
@@ -120,6 +121,15 @@ muteEl.addEventListener('click', (e) => {
   toggleMute();
   // After a mouse or touch click, hand Space back to the game.
   if (e.detail > 0) muteEl.blur();
+});
+
+byId<HTMLButtonElement>('reset-scores').addEventListener('click', (e) => {
+  // After a mouse or touch click, hand Space back to the game.
+  if (e.detail > 0) (e.currentTarget as HTMLButtonElement).blur();
+  if (!confirm(messages[language].resetConfirm)) return;
+  best = 0;
+  save('best', '0');
+  showHud(() => '');
 });
 
 languageEl.addEventListener('click', (e) => {
